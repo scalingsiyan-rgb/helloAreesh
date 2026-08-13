@@ -1,0 +1,1647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Areesh 💗 — Official Date Proposal</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap');
+
+:root{
+    --pink:#ff4f91;
+    --deep:#b91f5d;
+    --text:#351d2a;
+    --muted:#795467;
+}
+
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+body{
+    min-height:100vh;
+    font-family:"DM Sans",Arial,sans-serif;
+    color:var(--text);
+
+    background:
+        radial-gradient(circle at 8% 10%,rgba(255,117,165,.35),transparent 28%),
+        radial-gradient(circle at 92% 90%,rgba(255,188,215,.55),transparent 30%),
+        linear-gradient(135deg,#fff8fb,#ffe8f1 55%,#fff5f9);
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    overflow:hidden;
+}
+
+body:before{
+    content:"";
+    position:fixed;
+    inset:0;
+
+    background:
+        linear-gradient(
+            120deg,
+            transparent 35%,
+            rgba(255,255,255,.5),
+            transparent 65%
+        );
+
+    animation:shine 8s linear infinite;
+    pointer-events:none;
+}
+
+@keyframes shine{
+    from{
+        transform:translateX(-100%);
+    }
+
+    to{
+        transform:translateX(100%);
+    }
+}
+
+
+/* FLOATING HEARTS */
+
+.bg-heart{
+    position:fixed;
+    bottom:-40px;
+    opacity:.35;
+    pointer-events:none;
+
+    animation:float 10s linear infinite;
+    z-index:0;
+}
+
+@keyframes float{
+
+    0%{
+        transform:translateY(0) rotate(0);
+        opacity:0;
+    }
+
+    15%{
+        opacity:.4;
+    }
+
+    100%{
+        transform:translateY(-115vh) rotate(360deg);
+        opacity:0;
+    }
+}
+
+
+/* MAIN */
+
+.app{
+    width:min(94vw,560px);
+    position:relative;
+    z-index:2;
+}
+
+
+/* PROGRESS */
+
+.progress{
+    display:flex;
+    gap:7px;
+
+    margin:0 auto 16px;
+
+    width:86%;
+}
+
+.progress span{
+    height:4px;
+    flex:1;
+
+    border-radius:99px;
+
+    background:rgba(185,31,93,.13);
+
+    transition:.5s;
+}
+
+.progress span.on{
+    background:
+        linear-gradient(
+            90deg,
+            #ff4f91,
+            #c82161
+        );
+}
+
+
+/* CARD */
+
+.card{
+    display:none;
+
+    position:relative;
+
+    padding:42px 34px 34px;
+
+    border:1px solid rgba(255,255,255,.95);
+
+    border-radius:32px;
+
+    background:rgba(255,255,255,.88);
+
+    backdrop-filter:blur(22px);
+    -webkit-backdrop-filter:blur(22px);
+
+    box-shadow:
+        0 30px 90px rgba(155,38,89,.18);
+
+    text-align:center;
+
+    animation:
+        enter .55s cubic-bezier(.2,.8,.2,1);
+}
+
+.card.active{
+    display:block;
+}
+
+@keyframes enter{
+
+    from{
+        opacity:0;
+        transform:
+            translateY(22px)
+            scale(.97);
+    }
+
+    to{
+        opacity:1;
+        transform:none;
+    }
+}
+
+
+/* BADGE */
+
+.badge{
+    display:inline-flex;
+
+    align-items:center;
+    gap:7px;
+
+    padding:7px 12px;
+
+    border-radius:999px;
+
+    background:#fff0f6;
+
+    color:var(--deep);
+
+    font-size:12px;
+    font-weight:700;
+
+    letter-spacing:.5px;
+
+    margin-bottom:18px;
+}
+
+
+/* ICON */
+
+.icon{
+    width:86px;
+    height:86px;
+
+    margin:0 auto 18px;
+
+    display:grid;
+    place-items:center;
+
+    border-radius:27px;
+
+    background:
+        linear-gradient(
+            145deg,
+            #fff,
+            #ffd9e8
+        );
+
+    box-shadow:
+        0 15px 35px rgba(225,58,113,.14);
+
+    font-size:46px;
+}
+
+
+/* HEADINGS */
+
+h1,
+h2{
+    font-family:
+        "Playfair Display",
+        Georgia,
+        serif;
+
+    color:#9e2055;
+
+    line-height:1.15;
+}
+
+h1{
+    font-size:39px;
+}
+
+h2{
+    font-size:31px;
+}
+
+.subtitle{
+    margin:14px auto 0;
+
+    max-width:430px;
+
+    color:var(--muted);
+
+    line-height:1.7;
+
+    font-size:15px;
+}
+
+.name{
+    color:#ff3f86;
+}
+
+
+/* BUTTONS */
+
+.actions{
+    position:relative;
+
+    display:flex;
+
+    justify-content:center;
+
+    gap:12px;
+
+    margin-top:28px;
+
+    min-height:52px;
+}
+
+button{
+    border:0;
+
+    font:inherit;
+
+    font-weight:700;
+
+    border-radius:15px;
+
+    padding:14px 23px;
+
+    cursor:pointer;
+
+    transition:.22s ease;
+}
+
+button:hover{
+    transform:translateY(-2px);
+}
+
+.primary{
+    color:#fff;
+
+    background:
+        linear-gradient(
+            135deg,
+            #ff5a9a,
+            #c91f62
+        );
+
+    box-shadow:
+        0 12px 25px rgba(201,31,98,.22);
+}
+
+.secondary{
+    color:#7a4159;
+
+    background:#f8e9f0;
+}
+
+.no-btn{
+    position:relative;
+}
+
+.no-btn.dodge{
+    position:fixed;
+
+    z-index:9999;
+}
+
+
+/* FORM */
+
+.form{
+    text-align:left;
+
+    margin:25px 0 22px;
+}
+
+.field{
+    margin-bottom:16px;
+}
+
+label{
+    display:block;
+
+    font-size:13px;
+
+    font-weight:700;
+
+    margin-bottom:7px;
+
+    color:#68374c;
+}
+
+input{
+    width:100%;
+
+    padding:14px 15px;
+
+    border:1px solid #efc5d6;
+
+    border-radius:14px;
+
+    background:#fffafd;
+
+    color:#492536;
+
+    outline:none;
+
+    font:inherit;
+}
+
+input:focus{
+    border-color:#ff5a9a;
+
+    box-shadow:
+        0 0 0 4px rgba(255,90,154,.1);
+}
+
+
+/* FOOD */
+
+.food-grid{
+    display:grid;
+
+    grid-template-columns:
+        repeat(3,1fr);
+
+    gap:11px;
+
+    margin:25px 0;
+}
+
+.food{
+    padding:15px 7px;
+
+    border:1.5px solid #efd0dd;
+
+    background:#fffafd;
+
+    border-radius:18px;
+
+    cursor:pointer;
+
+    font-size:13px;
+
+    font-weight:700;
+
+    transition:.2s;
+}
+
+.food:hover{
+    transform:translateY(-3px);
+
+    border-color:#ff6aa3;
+}
+
+.food.selected{
+    border-color:#ed3679;
+
+    background:#ffe0eb;
+
+    box-shadow:
+        0 8px 22px rgba(237,54,121,.13);
+}
+
+.food-icon{
+    font-size:29px;
+
+    display:block;
+
+    margin-bottom:6px;
+}
+
+
+/* SUMMARY */
+
+.summary{
+    margin:23px 0;
+
+    padding:17px;
+
+    border-radius:18px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #fff3f8,
+            #ffe5ef
+        );
+
+    text-align:left;
+}
+
+.row{
+    display:flex;
+
+    justify-content:space-between;
+
+    gap:15px;
+
+    padding:8px 0;
+
+    border-bottom:
+        1px dashed #edc4d3;
+
+    font-size:14px;
+}
+
+.row:last-child{
+    border-bottom:0;
+}
+
+.row span:first-child{
+    color:#87536a;
+}
+
+.row strong{
+    text-align:right;
+}
+
+
+/* PRICE */
+
+.price{
+    margin:20px auto;
+
+    padding:20px;
+
+    border-radius:22px;
+
+    background:#fff;
+
+    border:1px solid #ffd0df;
+
+    box-shadow:
+        0 12px 30px rgba(160,40,90,.08);
+}
+
+.price small{
+    color:#8d6072;
+
+    font-weight:600;
+}
+
+.price strong{
+    display:block;
+
+    margin-top:2px;
+
+    font-size:39px;
+
+    color:#c52062;
+
+    font-family:
+        "Playfair Display",
+        Georgia,
+        serif;
+}
+
+.fineprint{
+    margin-top:13px;
+
+    font-size:11px;
+
+    color:#9b7585;
+}
+
+
+/* PAYMENT */
+
+.pay-btn{
+    width:100%;
+
+    background:
+        linear-gradient(
+            135deg,
+            #26202a,
+            #100d13
+        );
+
+    color:white;
+
+    box-shadow:
+        0 12px 25px rgba(20,15,20,.2);
+}
+
+.pay-btn span{
+    margin-right:7px;
+}
+
+
+/* PAYMENT RESULT */
+
+.success{
+    display:none;
+
+    margin-top:18px;
+
+    padding:17px;
+
+    border-radius:18px;
+
+    background:#fff0f6;
+
+    color:#7c3152;
+
+    line-height:1.6;
+}
+
+.success.show{
+    display:block;
+
+    animation:enter .4s;
+}
+
+
+/* CONFETTI */
+
+.confetti{
+    position:fixed;
+
+    inset:0;
+
+    pointer-events:none;
+
+    z-index:10000;
+}
+
+
+/* MOBILE */
+
+@media(max-width:500px){
+
+    .card{
+        padding:34px 20px 26px;
+    }
+
+    h1{
+        font-size:32px;
+    }
+
+    h2{
+        font-size:27px;
+    }
+
+    .food-grid{
+        grid-template-columns:
+            repeat(2,1fr);
+    }
+}
+</style>
+</head>
+
+
+<body>
+
+
+<!-- FLOATING HEARTS -->
+
+<div class="bg-heart"
+     style="left:6%;animation-delay:0s;font-size:23px">
+    💗
+</div>
+
+<div class="bg-heart"
+     style="left:18%;animation-delay:3s;font-size:18px">
+    💕
+</div>
+
+<div class="bg-heart"
+     style="left:35%;animation-delay:6s;font-size:24px">
+    💖
+</div>
+
+<div class="bg-heart"
+     style="left:55%;animation-delay:2s;font-size:19px">
+    💗
+</div>
+
+<div class="bg-heart"
+     style="left:74%;animation-delay:5s;font-size:26px">
+    💕
+</div>
+
+<div class="bg-heart"
+     style="left:90%;animation-delay:1s;font-size:20px">
+    💞
+</div>
+
+
+<canvas
+    class="confetti"
+    id="confetti">
+</canvas>
+
+
+<main class="app">
+
+
+<!-- PROGRESS -->
+
+<div class="progress" id="progress">
+
+    <span class="on"></span>
+
+    <span></span>
+
+    <span></span>
+
+    <span></span>
+
+    <span></span>
+
+</div>
+
+
+<!-- CARD 1 -->
+
+<section
+    class="card active"
+    id="card1"
+>
+
+    <div class="badge">
+        PRIVATE INVITATION • 001
+    </div>
+
+    <div class="icon">
+        🌹
+    </div>
+
+    <h1>
+        Areesh, will you go on a date with me?
+    </h1>
+
+    <p class="subtitle">
+
+        This is a very serious and highly
+        confidential proposal.
+
+        Your answer may have absolutely
+        no legal consequences. 😌
+
+    </p>
+
+
+    <div class="actions">
+
+        <button
+            class="primary"
+            onclick="showCard(2)"
+        >
+            YES, obviously 💗
+        </button>
+
+
+        <button
+            class="secondary no-btn"
+            id="noBtn"
+        >
+            NO 🙅‍♀️
+        </button>
+
+    </div>
+
+
+    <p class="fineprint">
+
+        *The NO button has chosen
+        self-preservation.
+
+    </p>
+
+</section>
+
+
+
+<!-- CARD 2 -->
+
+<section
+    class="card"
+    id="card2"
+>
+
+    <div class="badge">
+        APPLICATION ACCEPTED • 002
+    </div>
+
+    <div class="icon">
+        😳
+    </div>
+
+    <h2>
+        Wait… Areesh actually said YES?
+    </h2>
+
+    <p class="subtitle">
+
+        Wow. I had a whole backup
+        speech ready. 😂
+
+        <br>
+
+        Anyway… since you're already here,
+        let's make this official.
+
+    </p>
+
+
+    <div class="actions">
+
+        <button
+            class="primary"
+            onclick="showCard(3)"
+        >
+            Okay okay, continue 💕
+        </button>
+
+    </div>
+
+</section>
+
+
+
+<!-- CARD 3 -->
+
+<section
+    class="card"
+    id="card3"
+>
+
+    <div class="badge">
+        DATE DETAILS • 003
+    </div>
+
+    <div class="icon">
+        📅
+    </div>
+
+    <h2>
+        Let's pick our date
+    </h2>
+
+    <p class="subtitle">
+
+        Choose the day and time.
+
+        No pressure…
+
+        except the pressure
+        I just created. 😭
+
+    </p>
+
+
+    <div class="form">
+
+        <div class="field">
+
+            <label for="date">
+                DATE
+            </label>
+
+            <input
+                type="date"
+                id="date"
+            >
+
+        </div>
+
+
+        <div class="field">
+
+            <label for="time">
+                TIME
+            </label>
+
+            <input
+                type="time"
+                id="time"
+            >
+
+        </div>
+
+    </div>
+
+
+    <button
+        class="primary"
+        onclick="saveDate()"
+    >
+        Lock it in 💖
+    </button>
+
+</section>
+
+
+
+<!-- CARD 4 -->
+
+<section
+    class="card"
+    id="card4"
+>
+
+    <div class="badge">
+        MOST IMPORTANT DECISION • 004
+    </div>
+
+    <div class="icon">
+        🍽️
+    </div>
+
+    <h2>
+        What are we eating?
+    </h2>
+
+    <p class="subtitle">
+
+        Choose carefully.
+
+        This decision will determine
+        at least 73% of our happiness.
+
+    </p>
+
+
+    <div class="food-grid">
+
+
+        <div
+            class="food"
+            onclick="chooseFood(this,'Pizza 🍕')"
+        >
+            <span class="food-icon">
+                🍕
+            </span>
+
+            Pizza
+        </div>
+
+
+        <div
+            class="food"
+            onclick="chooseFood(this,'Burgers 🍔')"
+        >
+            <span class="food-icon">
+                🍔
+            </span>
+
+            Burgers
+        </div>
+
+
+        <div
+            class="food"
+            onclick="chooseFood(this,'Shawarma 🌯')"
+        >
+            <span class="food-icon">
+                🌯
+            </span>
+
+            Shawarma
+        </div>
+
+
+        <div
+            class="food"
+            onclick="chooseFood(this,'Pasta 🍝')"
+        >
+            <span class="food-icon">
+                🍝
+            </span>
+
+            Pasta
+        </div>
+
+
+        <div
+            class="food"
+            onclick="chooseFood(this,'Fried Chicken 🍗')"
+        >
+            <span class="food-icon">
+                🍗
+            </span>
+
+            Chicken
+        </div>
+
+
+        <div
+            class="food"
+            onclick="chooseFood(this,'Ice Cream 🍦')"
+        >
+            <span class="food-icon">
+                🍦
+            </span>
+
+            Ice Cream
+        </div>
+
+
+    </div>
+
+
+    <button
+        class="primary"
+        onclick="showFinal()"
+    >
+        Perfect choice 💕
+    </button>
+
+</section>
+
+
+
+<!-- CARD 5 -->
+
+<section
+    class="card"
+    id="card5"
+>
+
+    <div class="badge">
+        FINAL CONTRACT • 005
+    </div>
+
+    <div class="icon">
+        🥰
+    </div>
+
+    <h2>
+        Areesh, IT'S A DATE! 💗
+    </h2>
+
+    <p class="subtitle">
+
+        Everything is officially arranged.
+
+        There is just one tiny little
+        administrative matter…
+
+    </p>
+
+
+    <div class="summary">
+
+
+        <div class="row">
+
+            <span>
+                📅 Date
+            </span>
+
+            <strong id="finalDate">
+                —
+            </strong>
+
+        </div>
+
+
+        <div class="row">
+
+            <span>
+                ⏰ Time
+            </span>
+
+            <strong id="finalTime">
+                —
+            </strong>
+
+        </div>
+
+
+        <div class="row">
+
+            <span>
+                🍽️ Food
+            </span>
+
+            <strong id="finalFood">
+                —
+            </strong>
+
+        </div>
+
+
+    </div>
+
+
+    <div class="price">
+
+        <small>
+            OFFICIAL DATE FEE
+        </small>
+
+        <strong>
+            $500
+        </strong>
+
+        <div class="fineprint">
+
+            Includes one date,
+            unlimited conversation
+            & questionable jokes.
+
+        </div>
+
+    </div>
+
+
+    <button
+        class="pay-btn"
+        onclick="fakePay()"
+    >
+
+        <span>
+            💳
+        </span>
+
+        Pay $500 & Confirm
+
+    </button>
+
+
+    <div
+        class="success"
+        id="success"
+    >
+
+        <strong>
+            😂 PAYMENT FAILED!
+        </strong>
+
+        <br>
+
+        Reason:
+
+        Areesh already paid
+        the real price —
+
+        <b>
+            one YES ❤️
+        </b>
+
+        .
+
+        <br><br>
+
+        Fine. You're officially booked.
+
+        See you on the date. 😌💕
+
+    </div>
+
+</section>
+
+
+</main>
+
+
+
+<script>
+
+
+let chosenFood = "";
+
+let chosenDate = "";
+
+let chosenTime = "";
+
+
+
+/* NO BUTTON */
+
+const noBtn =
+    document.getElementById("noBtn");
+
+
+function dodge(){
+
+    noBtn.classList.add("dodge");
+
+
+    const pad = 15;
+
+
+    const x =
+        pad +
+        Math.random() *
+        (
+            window.innerWidth -
+            noBtn.offsetWidth -
+            pad * 2
+        );
+
+
+    const y =
+        pad +
+        Math.random() *
+        (
+            window.innerHeight -
+            noBtn.offsetHeight -
+            pad * 2
+        );
+
+
+    noBtn.style.left =
+        x + "px";
+
+
+    noBtn.style.top =
+        y + "px";
+
+}
+
+
+noBtn.addEventListener(
+    "mouseenter",
+    dodge
+);
+
+
+noBtn.addEventListener(
+    "touchstart",
+    e => {
+
+        e.preventDefault();
+
+        dodge();
+
+    }
+);
+
+
+noBtn.addEventListener(
+    "click",
+    e => {
+
+        e.preventDefault();
+
+        dodge();
+
+    }
+);
+
+
+
+/* CARD NAVIGATION */
+
+function showCard(number){
+
+    document
+        .querySelectorAll(".card")
+        .forEach(card => {
+
+            card.classList.remove(
+                "active"
+            );
+
+        });
+
+
+    document
+        .getElementById(
+            "card" + number
+        )
+        .classList.add(
+            "active"
+        );
+
+
+    document
+        .querySelectorAll(
+            "#progress span"
+        )
+        .forEach((span,index) => {
+
+            span.classList.toggle(
+                "on",
+                index < number
+            );
+
+        });
+
+
+    if(number !== 1){
+
+        noBtn.classList.remove(
+            "dodge"
+        );
+
+        noBtn.style.left = "";
+
+        noBtn.style.top = "";
+
+    }
+
+}
+
+
+
+/* DATE */
+
+const dateInput =
+    document.getElementById(
+        "date"
+    );
+
+
+const today =
+    new Date();
+
+
+dateInput.min =
+    today
+        .toISOString()
+        .split("T")[0];
+
+
+
+function saveDate(){
+
+    chosenDate =
+        dateInput.value;
+
+
+    chosenTime =
+        document
+            .getElementById("time")
+            .value;
+
+
+    if(
+        !chosenDate ||
+        !chosenTime
+    ){
+
+        alert(
+            "Nice try 😂 Please select BOTH date and time."
+        );
+
+        return;
+
+    }
+
+
+    const d =
+        new Date(
+            chosenDate + "T00:00:00"
+        );
+
+
+    document
+        .getElementById("finalDate")
+        .textContent =
+        d.toLocaleDateString(
+            undefined,
+            {
+                weekday:"short",
+                month:"short",
+                day:"numeric",
+                year:"numeric"
+            }
+        );
+
+
+    document
+        .getElementById("finalTime")
+        .textContent =
+        formatTime(
+            chosenTime
+        );
+
+
+    showCard(4);
+
+}
+
+
+
+function formatTime(time){
+
+    const [h,m] =
+        time.split(":");
+
+
+    let hour =
+        Number(h);
+
+
+    const ap =
+        hour >= 12
+        ? "PM"
+        : "AM";
+
+
+    hour =
+        hour % 12 || 12;
+
+
+    return `${hour}:${m} ${ap}`;
+
+}
+
+
+
+/* FOOD */
+
+function chooseFood(
+    element,
+    food
+){
+
+    document
+        .querySelectorAll(".food")
+        .forEach(x => {
+
+            x.classList.remove(
+                "selected"
+            );
+
+        });
+
+
+    element.classList.add(
+        "selected"
+    );
+
+
+    chosenFood =
+        food;
+
+}
+
+
+
+/* FINAL */
+
+function showFinal(){
+
+    if(!chosenFood){
+
+        alert(
+            "FOOD?! 😭 Please make the most important decision first."
+        );
+
+        return;
+
+    }
+
+
+    document
+        .getElementById("finalFood")
+        .textContent =
+        chosenFood;
+
+
+    showCard(5);
+
+
+    setTimeout(
+        confetti,
+        250
+    );
+
+}
+
+
+
+/* FAKE PAYMENT */
+
+function fakePay(){
+
+    const btn =
+        document.querySelector(
+            ".pay-btn"
+        );
+
+
+    btn.disabled =
+        true;
+
+
+    btn.innerHTML =
+        "⏳ Processing $500…";
+
+
+    setTimeout(() => {
+
+        btn.style.display =
+            "none";
+
+
+        document
+            .getElementById("success")
+            .classList.add(
+                "show"
+            );
+
+
+        confetti();
+
+    },1400);
+
+}
+
+
+
+/* CONFETTI */
+
+function confetti(){
+
+    const canvas =
+        document.getElementById(
+            "confetti"
+        );
+
+
+    const ctx =
+        canvas.getContext(
+            "2d"
+        );
+
+
+    canvas.width =
+        innerWidth;
+
+
+    canvas.height =
+        innerHeight;
+
+
+    const colors = [
+
+        "#ff4f91",
+        "#ff9ec2",
+        "#ffd1e1",
+        "#c91f62",
+        "#ffffff"
+
+    ];
+
+
+    const pieces =
+        Array.from(
+            {length:180},
+            () => ({
+
+                x:
+                    Math.random() *
+                    canvas.width,
+
+                y:
+                    -20 -
+                    Math.random() *
+                    canvas.height,
+
+                s:
+                    5 +
+                    Math.random() * 7,
+
+                v:
+                    2 +
+                    Math.random() * 4,
+
+                r:
+                    Math.random() * 360,
+
+                vr:
+                    -6 +
+                    Math.random() * 12,
+
+                c:
+                    colors[
+                        Math.floor(
+                            Math.random() *
+                            colors.length
+                        )
+                    ]
+
+            })
+        );
+
+
+    let frames = 0;
+
+
+    function draw(){
+
+        ctx.clearRect(
+            0,
+            0,
+            canvas.width,
+            canvas.height
+        );
+
+
+        pieces.forEach(p => {
+
+            ctx.save();
+
+
+            ctx.translate(
+                p.x,
+                p.y
+            );
+
+
+            ctx.rotate(
+                p.r *
+                Math.PI /
+                180
+            );
+
+
+            ctx.fillStyle =
+                p.c;
+
+
+            ctx.fillRect(
+                -p.s / 2,
+                -p.s / 2,
+                p.s,
+                p.s * 1.7
+            );
+
+
+            ctx.restore();
+
+
+            p.y += p.v;
+
+            p.r += p.vr;
+
+        });
+
+
+        frames++;
+
+
+        if(frames < 300){
+
+            requestAnimationFrame(
+                draw
+            );
+
+        }
+
+        else{
+
+            ctx.clearRect(
+                0,
+                0,
+                canvas.width,
+                canvas.height
+            );
+
+        }
+
+    }
+
+
+    draw();
+
+}
+
+</script>
+
+</body>
+</html>
